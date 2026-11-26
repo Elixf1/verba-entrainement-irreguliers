@@ -211,7 +211,7 @@
     body.arcade h1, body.arcade h2, body.arcade .mode-card strong, body.arcade .study-verb { text-shadow:3px 3px 0 #090d18; letter-spacing:0; }
     body.arcade .mode-card, body.arcade .difficulty-choice, body.arcade .option, body.arcade .secondary-button, body.arcade .primary-button { border-radius:0; border:3px solid #526a8a; box-shadow:3px 3px 0 #090d18; }
     body.arcade .mode-card:hover, body.arcade .option:hover:not(:disabled), body.arcade .difficulty-choice:hover { transform:translate(-2px,-2px); box-shadow:5px 5px 0 #090d18; }
-    body.arcade .primary-button { background:#65e572; color:#112219; font-weight:900; text-transform:uppercase; }
+    body.arcade .primary-button { background:var(--green); color:#112219; font-weight:900; text-transform:uppercase; }
     body.arcade .difficulty-backdrop { background:rgba(5,9,20,.82); }
     body.arcade .feedback { border-radius:0; border-width:3px; box-shadow:3px 3px 0 #090d18; }
     body.arcade .achievement-card { animation:none; }
@@ -228,6 +228,52 @@
     body.arcade .recap-table td { color:#dce9f5; border-color:#31425d; }
     .arcade-switch { padding:10px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--green); text-decoration:none; font-size:12px; font-weight:750; }
     body.arcade .arcade-switch { border:3px solid #526a8a; border-radius:0; background:#18243a; color:#ffe66d; box-shadow:3px 3px 0 #090d18; text-transform:uppercase; }
+    .settings-trigger { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:12px; font-weight:720; transition:transform .15s ease,border-color .15s ease,background .15s ease; }
+    .settings-trigger:hover { transform:translateY(-1px); border-color:var(--green); background:var(--mint); }
+    .settings-trigger svg { width:18px; height:18px; color:var(--green); }
+    .settings-backdrop { position:fixed; z-index:20; inset:0; display:grid; place-items:center; padding:18px; background:rgba(18,31,24,.55); backdrop-filter:blur(6px); }
+    .settings-backdrop[hidden] { display:none; }
+    .settings-dialog { width:min(560px,100%); max-height:min(90vh,760px); overflow:auto; padding:27px; border:1px solid var(--line); border-radius:24px; background:var(--card); color:var(--ink); box-shadow:0 24px 80px rgba(14,34,21,.25); }
+    .settings-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:20px; }
+    .settings-heading h2 { margin:7px 0 5px; font-size:26px; letter-spacing:-.045em; }
+    .settings-heading p { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
+    .settings-close { display:grid; flex:none; place-items:center; width:38px; height:38px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:22px; }
+    .settings-section { margin-top:20px; }
+    .settings-section h3 { margin:0 0 9px; font-size:13px; }
+    .settings-section > p { margin:-3px 0 11px; color:var(--muted); font-size:11px; line-height:1.5; }
+    .settings-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .setting-choice { display:flex; align-items:center; gap:11px; min-height:65px; padding:11px 13px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); text-align:left; transition:transform .15s ease,background .15s ease,border-color .15s ease; }
+    .setting-choice:hover,.setting-color:hover { transform:translateY(-1px); border-color:var(--green); background:var(--mint); }
+    .setting-choice[aria-pressed="true"],.setting-color[aria-pressed="true"] { border-color:var(--green); background:var(--mint); box-shadow:inset 0 0 0 1px var(--green); }
+    .setting-choice-icon { display:grid; place-items:center; width:36px; height:36px; flex:none; border-radius:11px; background:var(--mint); color:var(--green); font-size:19px; }
+    .setting-choice strong,.setting-choice small { display:block; }
+    .setting-choice strong { margin-bottom:3px; font-size:13px; }
+    .setting-choice small { color:var(--muted); font-size:10px; }
+    .settings-colors { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+    .setting-color { display:flex; align-items:center; justify-content:center; gap:8px; min-height:47px; border:1px solid var(--line); border-radius:13px; background:var(--card); color:var(--ink); font-size:12px; font-weight:680; transition:transform .15s ease,background .15s ease,border-color .15s ease; }
+    .color-swatch { width:17px; height:17px; border:2px solid rgba(0,0,0,.12); border-radius:50%; background:var(--swatch); box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); }
+    .setting-color[data-color="green"] { --swatch:#24865b; }
+    .setting-color[data-color="yellow"] { --swatch:#e7b92f; }
+    .setting-color[data-color="red"] { --swatch:#d54b53; }
+    .settings-tip { margin-top:20px; padding:14px 15px; border:1px solid var(--line); border-radius:14px; background:var(--mint); color:var(--ink); font-size:11px; line-height:1.6; }
+    .settings-tip strong { display:block; margin-bottom:3px; color:var(--green); font-size:12px; }
+    .settings-tip kbd { display:inline-block; min-width:20px; padding:1px 5px; border:1px solid var(--line); border-radius:5px; background:var(--card); color:var(--ink); text-align:center; font:inherit; font-weight:750; }
+    body.arcade .settings-trigger,body.arcade .settings-close { border:3px solid #526a8a; border-radius:0; background:#18243a; color:#f4f0d2; box-shadow:3px 3px 0 #090d18; }
+    body.arcade .settings-backdrop { background:rgba(5,9,20,.84); }
+    body.arcade .settings-dialog,body.arcade .setting-choice,body.arcade .setting-color { border:3px solid #526a8a; border-radius:0; background:#18243a; color:#f4f0d2; box-shadow:3px 3px 0 #090d18; }
+    body.arcade .setting-choice-icon,body.arcade .settings-tip { border-radius:0; background:#24344d; color:#f4f0d2; }
+    body.arcade .settings-tip { border:2px solid #526a8a; }
+    body.arcade .settings-heading p,body.arcade .settings-section > p,body.arcade .setting-choice small { color:#b8c7d8; }
+    body.arcade .settings-tip strong { color:var(--green); }
+    body.arcade .settings-tip kbd { border:2px solid #526a8a; border-radius:0; background:#111a2b; color:#f4f0d2; }
+    body.arcade .settings-trigger:hover,body.arcade .settings-close:hover,body.arcade .setting-choice:hover,body.arcade .setting-color:hover,body.arcade .setting-choice[aria-pressed="true"],body.arcade .setting-color[aria-pressed="true"] { transform:translate(-1px,-1px); border-color:var(--green); background:#293a56; color:#fff; box-shadow:4px 4px 0 #090d18; }
+    body.arcade .option:not(:disabled):hover,body.arcade .difficulty-choice:hover { background:#293a56; color:#fff; border-color:var(--green); }
+    body.arcade .option:not(:disabled):hover .option-text,body.arcade .difficulty-choice:hover .difficulty-copy strong,body.arcade .setting-choice:hover small { color:#fff; }
+    body.arcade .option.is-correct { background:#214235; border-color:var(--green); color:#f0ffdf; }
+    body.arcade .option.is-correct .option-letter { border-color:var(--green); background:#2b5c3d; color:#f0ffdf; }
+    body.arcade .option.is-wrong { background:#482834; border-color:#ff737c; color:#fff0ee; }
+    body.arcade .option.is-wrong .option-letter { border-color:#ff737c; background:#5a2e3a; color:#fff0ee; }
+    body.arcade .option-text { font-family:"Courier New",Consolas,monospace; letter-spacing:.035em; font-variant-ligatures:none; }
     @media (max-width: 850px) {
       .hero { grid-template-columns: 1fr minmax(240px, .75fr); padding: 37px 34px; gap: 17px; }
       .mode-grid { grid-template-columns: repeat(2, 1fr); }
@@ -237,6 +283,9 @@
       .shell { width: min(100% - 30px, 520px); padding-top: 16px; }
       .topbar { margin-bottom: 23px; }
       .top-note { font-size: 11px; }
+      #theme-label { display:none; }
+      .settings-trigger { width:42px; padding:0; }
+      .settings-trigger span { display:none; }
       .hero { display: block; padding: 28px 24px 19px; border-radius: 23px; }
       .hero-copy h1 { margin-top: 13px; }
       .lead { font-size: 14px; }
@@ -267,6 +316,8 @@
       .translation-submit { width: 100%; }
       .result-hero { padding: 28px 22px; }
       .difficulty-dialog { padding: 24px 19px; }
+      .settings-dialog { padding:22px 17px; }
+      .settings-heading h2 { font-size:23px; }
       .final-score { align-items: flex-start; flex-direction: column; }
       .score-breakdown { gap: 7px; }
       .result-sections { grid-template-columns: 1fr 1fr; gap: 9px; }
@@ -287,7 +338,7 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6.5c2.4-1.4 5.1-1.4 7.5 0v12c-2.4-1.4-5.1-1.4-7.5 0v-12Zm12 0c-1.4-.8-2.9-1.1-4.5-.9v12c1.6-.2 3.1.1 4.5.9v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10h1.8M9 13h1.8m4.2-2.7h1.1m-1.1 3h1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         <span>verba<span style="color:#8fa38f">.</span></span>
       </a>
-      <div class="top-note"><span class="online-dot"></span><span id="theme-label">Ton espace d'entraînement</span><a class="arcade-switch" id="theme-switch" href="?arcade=1">Mode Pixel ▶</a></div>
+      <div class="top-note"><span class="online-dot"></span><span id="theme-label">Ton espace d'entraînement</span><a class="arcade-switch" id="theme-switch" href="?arcade=1">Mode Pixel ▶</a><button class="settings-trigger" id="settings-open" type="button" aria-label="Ouvrir les paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z" stroke="currentColor" stroke-width="1.8"/><path d="m19.2 13.8 1.2 1-.9 1.6-1.5-.5a7.8 7.8 0 0 1-1.7 1l-.3 1.6h-1.9l-.4-1.6a7.8 7.8 0 0 1-1.9 0l-.7 1.5-1.7-.6.1-1.7a7.8 7.8 0 0 1-1.3-1.4l-1.7.2-.6-1.8 1.4-.8a7.8 7.8 0 0 1-.1-1.9l-1.4-.8.6-1.8 1.7.2a7.8 7.8 0 0 1 1.3-1.4l-.1-1.7 1.7-.6.7 1.5a7.8 7.8 0 0 1 1.9 0l.4-1.6h1.9l.3 1.6a7.8 7.8 0 0 1 1.7 1l1.5-.5.9 1.6-1.2 1a7.8 7.8 0 0 1 0 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Paramètres</span></button></div>
     </header>
 
     <main>
@@ -370,12 +421,12 @@
     <section class="difficulty-dialog" role="dialog" aria-modal="true" aria-labelledby="difficulty-title">
       <div class="eyebrow"><span class="tiny-spark">✳</span> règle ton défi</div>
       <h2 id="difficulty-title">Choisis ta difficulté</h2>
-      <p>Les pièges changent vraiment selon le niveau : de l’aide franche en Facile aux différences d’une seule lettre en McLouf.</p>
+      <p>Les pièges changent vraiment selon le niveau : très éloignés en Facile, puis de plus en plus proches jusqu’au défi MAKHLOUF.</p>
       <div class="difficulty-list">
         <button class="difficulty-choice" data-difficulty="facile"><span class="difficulty-level">☀</span><span class="difficulty-copy"><strong>Facile</strong><small>Deux formes très faciles à écarter et un piège éloigné.</small></span></button>
         <button class="difficulty-choice" data-difficulty="moyen"><span class="difficulty-level">◈</span><span class="difficulty-copy"><strong>Moyen</strong><small>Un piège proche et deux formes du même style.</small></span></button>
         <button class="difficulty-choice" data-difficulty="dur"><span class="difficulty-level">⚡</span><span class="difficulty-copy"><strong>Dur</strong><small>Trois vrais couples de formes très proches.</small></span></button>
-        <button class="difficulty-choice" data-difficulty="ultime"><span class="difficulty-level">♛</span><span class="difficulty-copy"><strong>McLouf</strong><small>Chaque erreur diffère de la bonne réponse d’une seule lettre.</small></span></button>
+        <button class="difficulty-choice" data-difficulty="ultime"><span class="difficulty-level">♛</span><span class="difficulty-copy"><strong>MAKHLOUF</strong><small>Les formes existent toutes, mais les couples pièges se ressemblent au maximum.</small></span></button>
       </div>
       <button class="difficulty-cancel" id="difficulty-cancel">Annuler</button>
     </section>
@@ -393,15 +444,93 @@
     </section>
   </div>
 
+  <div class="settings-backdrop" id="settings-backdrop" hidden>
+    <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-heading">
+        <div><div class="eyebrow"><span class="tiny-spark">✳</span> à ton goût</div><h2 id="settings-title">Personnalise ton jeu</h2><p>Choisis ton univers et sa couleur. Tes préférences seront gardées sur cet appareil.</p></div>
+        <button class="settings-close" id="settings-close" type="button" aria-label="Fermer les paramètres">×</button>
+      </div>
+      <div class="settings-section">
+        <h3>Thème</h3>
+        <div class="settings-options" role="group" aria-label="Choisir un thème">
+          <button class="setting-choice" type="button" data-theme-option="normal"><span class="setting-choice-icon" aria-hidden="true">◌</span><span><strong>Classique</strong><small>Le thème clair original</small></span></button>
+          <button class="setting-choice" type="button" data-theme-option="pixel"><span class="setting-choice-icon" aria-hidden="true">▦</span><span><strong>Pixel</strong><small>L'ambiance rétro arcade</small></span></button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3 id="settings-color-title">Couleur du thème classique</h3>
+        <p>Chaque thème garde sa propre couleur.</p>
+        <div class="settings-colors" role="group" aria-label="Choisir une couleur">
+          <button class="setting-color" type="button" data-color="green"><span class="color-swatch" aria-hidden="true"></span>Vert</button>
+          <button class="setting-color" type="button" data-color="yellow"><span class="color-swatch" aria-hidden="true"></span>Jaune</button>
+          <button class="setting-color" type="button" data-color="red"><span class="color-swatch" aria-hidden="true"></span>Rouge</button>
+        </div>
+      </div>
+      <div class="settings-tip"><strong>Petit bonus</strong>Au QCM, réponds aussi avec les touches <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> sur ordinateur. Le score et la progression se gardent sur cet appareil.</div>
+    </section>
+  </div>
+
   <script>
   (() => {
     "use strict";
-    const arcadeMode = new URLSearchParams(location.search).get("arcade") === "1";
-    document.body.classList.toggle("arcade", arcadeMode);
-    document.title = arcadeMode ? "Verba Pixel — le défi des verbes" : "Verba — les verbes irréguliers anglais";
-    document.getElementById("theme-label").textContent = arcadeMode ? "MODE ARCADE · JOUE ET APPRENDS" : "Ton espace d'entraînement";
-    document.getElementById("theme-switch").textContent = arcadeMode ? "Mode normal ▶" : "Mode Pixel ▶";
-    document.getElementById("theme-switch").href = arcadeMode ? location.pathname : `${location.pathname}?arcade=1`;
+    const settingsKey = "verba-preferences-v1";
+    const defaultPreferences = { theme: "normal", normalColor: "green", pixelColor: "green" };
+    let preferences = { ...defaultPreferences };
+    try {
+      const saved = JSON.parse(localStorage.getItem(settingsKey) || "null");
+      if (saved && ["normal", "pixel"].includes(saved.theme)) preferences.theme = saved.theme;
+      if (["green", "yellow", "red"].includes(saved?.normalColor)) preferences.normalColor = saved.normalColor;
+      if (["green", "yellow", "red"].includes(saved?.pixelColor)) preferences.pixelColor = saved.pixelColor;
+    } catch (_) { /* Les réglages restent facultatifs si le stockage est désactivé. */ }
+    const requestedTheme = new URLSearchParams(location.search).get("arcade");
+    if (requestedTheme === "1") preferences.theme = "pixel";
+    else if (requestedTheme === "0") preferences.theme = "normal";
+    let arcadeMode = false;
+    const palette = {
+      normal: {
+        green: { accent: "#216b4b", dark: "#19583d", soft: "#e9f4ed", highlight: "#c9ed91" },
+        yellow: { accent: "#795700", dark: "#604500", soft: "#fff2c2", highlight: "#f2c94c" },
+        red: { accent: "#ad343a", dark: "#8c272c", soft: "#ffebeb", highlight: "#ffb1aa" }
+      },
+      pixel: {
+        green: { accent: "#65e572", dark: "#3ecb64", soft: "#203b45", highlight: "#ffe66d" },
+        yellow: { accent: "#ffdf5d", dark: "#f2c744", soft: "#443b22", highlight: "#ffed98" },
+        red: { accent: "#ff737c", dark: "#e94b59", soft: "#492836", highlight: "#ffb0a0" }
+      }
+    };
+    function savePreferences() {
+      try { localStorage.setItem(settingsKey, JSON.stringify(preferences)); } catch (_) { /* Le thème fonctionne aussi sans stockage. */ }
+    }
+    function applyAppearance(updateAddress = true) {
+      arcadeMode = preferences.theme === "pixel";
+      document.body.classList.toggle("arcade", arcadeMode);
+      const colors = palette[preferences.theme][preferences[arcadeMode ? "pixelColor" : "normalColor"]];
+      document.body.style.setProperty("--green", colors.accent);
+      document.body.style.setProperty("--green-dark", colors.dark);
+      document.body.style.setProperty("--mint", colors.soft);
+      document.body.style.setProperty("--lime", colors.highlight);
+      document.title = arcadeMode ? "Verba Pixel — le défi des verbes" : "Verba — les verbes irréguliers anglais";
+      document.getElementById("theme-label").textContent = arcadeMode ? "MODE ARCADE · JOUE ET APPRENDS" : "Ton espace d'entraînement";
+      document.getElementById("theme-switch").textContent = arcadeMode ? "Mode classique ▶" : "Mode Pixel ▶";
+      document.getElementById("theme-switch").href = arcadeMode ? `${location.pathname}?arcade=0` : `${location.pathname}?arcade=1`;
+      if (updateAddress) {
+        const address = new URL(location.href);
+        address.searchParams.set("arcade", arcadeMode ? "1" : "0");
+        history.replaceState(null, "", address);
+      }
+    }
+    function updateSettingsPanel() {
+      document.querySelectorAll("[data-theme-option]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeOption === preferences.theme));
+      });
+      const colorKey = preferences.theme === "pixel" ? "pixelColor" : "normalColor";
+      document.getElementById("settings-color-title").textContent = `Couleur du thème ${preferences.theme === "pixel" ? "Pixel" : "classique"}`;
+      document.querySelectorAll("[data-color]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.color === preferences[colorKey]));
+      });
+    }
+    applyAppearance();
+    updateSettingsPanel();
     const verbs = [
       { infinitive: "awake", past: "awoke", participle: "awoken", translation: "se réveiller" },
       { infinitive: "be", past: "was/were", participle: "been", translation: "être" },
@@ -569,54 +698,34 @@
       const x = a.toLowerCase(), y = b.toLowerCase();
       return 1 - editDistance(x, y, 12) / Math.max(x.length, y.length, 1);
     }
+    function formSimilarity(a, b) {
+      return Math.max(...String(a).split("/").flatMap(left => String(b).split("/").map(right => distanceRatio(left, right))));
+    }
     function makeOptions(correct, difficulty = "moyen") {
       const correctKey = pairKey(correct.past, correct.participle);
       const validPairs = [...new Map(verbs.map(v => [pairKey(v.past, v.participle), { past: v.past, participle: v.participle }])).values()]
         .filter(pair => pairKey(pair.past, pair.participle) !== correctKey)
-        .map(pair => ({ ...pair, similarity: (distanceRatio(pair.past, correct.past) + distanceRatio(pair.participle, correct.participle)) / 2 }));
+        .map(pair => ({ ...pair, similarity: (formSimilarity(pair.past, correct.past) + formSimilarity(pair.participle, correct.participle)) / 2 }));
       const ranked = validPairs.sort((a, b) => b.similarity - a.similarity);
       const take = (items, n) => shuffled(items).slice(0, n);
       let picks = [];
       if (difficulty === "facile") {
-        picks = [
-          { past: `${correct.infinitive}s`, participle: `${correct.infinitive}s` },
-          { past: `${correct.infinitive}ing`, participle: `${correct.infinitive}ing` },
-          ...take(ranked.slice(Math.floor(ranked.length * .72)), 1)
-        ];
+        picks = take(ranked.slice(Math.floor(ranked.length * .58)), 3);
       } else if (difficulty === "moyen") {
-        picks = [...take(ranked.slice(0, 8), 1), ...take(ranked.slice(8, 24), 2)];
+        const middle = Math.max(8, Math.floor(ranked.length * .36));
+        picks = [...take(ranked.slice(1, middle), 1), ...take(ranked.slice(middle, Math.max(middle + 2, Math.floor(ranked.length * .78))), 2)];
       } else if (difficulty === "dur") {
         picks = take(ranked.slice(0, 3), 3);
       } else {
-        const knownForms = new Set(verbs.flatMap(v => [v.infinitive, v.past, v.participle]).flatMap(form => form.split("/")));
-        knownForms.add("dreamed"); knownForms.add("burned");
-        const replacements = ["a", "e", "i", "o", "u", "b", "d", "g", "m", "n", "r", "s", "t"];
-        const mutateOneLetter = (form, seed) => {
-          const parts = form.split("/");
-          const mutated = parts.map((part, partIndex) => {
-            if (partIndex > 0) return part;
-            const start = seed % part.length;
-            for (let offset = 0; offset < part.length; offset++) {
-              const pos = (start + offset) % part.length;
-              for (const replacement of replacements) {
-                if (replacement === part[pos]) continue;
-                const candidate = part.slice(0, pos) + replacement + part.slice(pos + 1);
-                if (!knownForms.has(candidate) && !knownForms.has(candidate.toLowerCase())) return { candidate, pos };
-              }
-            }
-            return { candidate: part + "x", pos: part.length };
-          });
-          return { value: mutated.map(x => x.candidate).join("/"), pos: mutated[0].pos };
-        };
-        const variants = [];
-        for (let seed = 0; variants.length < 3 && seed < 30; seed++) {
-          const field = seed % 2 === 0 ? "past" : "participle";
-          const option = { past: correct.past, participle: correct.participle };
-          option[field] = mutateOneLetter(correct[field], Math.floor(seed / 2) + Math.floor(seed / 8)).value;
-          const key = pairKey(option.past, option.participle);
-          if (key !== correctKey && !variants.some(item => pairKey(item.past, item.participle) === key)) variants.push(option);
+        const realForms = [...new Set(verbs.flatMap(v => [v.past, v.participle]).flatMap(form => form.split("/")))];
+        const nearMisses = [];
+        for (const past of realForms) for (const participle of realForms) {
+          const key = pairKey(past, participle);
+          if (key === correctKey) continue;
+          nearMisses.push({ past, participle, similarity: (formSimilarity(past, correct.past) + formSimilarity(participle, correct.participle)) / 2 });
         }
-        picks = variants;
+        nearMisses.sort((a, b) => b.similarity - a.similarity);
+        picks = take(nearMisses.slice(0, 18), 3);
       }
       while (picks.length < 3) picks.push(...take(ranked, 3 - picks.length));
       picks = picks.slice(0, 3);
@@ -690,7 +799,7 @@
       const a = state.active, plan = currentPlan(), verb = byId[plan.verb], selectedVerbs = sets[a.set] || verbs, c = counts(selectedVerbs);
       if (!plan) { finishRun(); return; }
       const progress = progressInfo();
-      const levelName = { facile: "Facile", moyen: "Moyen", dur: "Dur", ultime: "McLouf" }[a.difficulty] || "Moyen";
+      const levelName = { facile: "Facile", moyen: "Moyen", dur: "Dur", ultime: "MAKHLOUF" }[a.difficulty] || "Moyen";
       $("mode-badge").textContent = `${setNames[a.set] || modeNames[a.mode]} · ${a.order === "ordered" ? "Dans l’ordre" : "Aléatoire"} · ${levelName}`;
       $("step-label").textContent = `Verbe ${a.index + 1} sur ${a.queue.length}`;
       $("step-percent").textContent = `${progress.percentage} %`;
@@ -817,9 +926,39 @@
       const mode = state.pendingMode || "training", setKey = state.pendingSet || "all", order = state.pendingOrder || "random";
       state.pendingMode = null; state.pendingSet = null; state.pendingOrder = null; startMode(mode, setKey, order, button.dataset.difficulty);
     }));
+    function closeSettings() {
+      $("settings-backdrop").hidden = true;
+      $("settings-open").focus();
+    }
+    $("settings-open").addEventListener("click", () => {
+      updateSettingsPanel();
+      $("settings-backdrop").hidden = false;
+      $("settings-close").focus();
+    });
+    $("settings-close").addEventListener("click", closeSettings);
+    $("settings-backdrop").addEventListener("click", event => { if (event.target === $("settings-backdrop")) closeSettings(); });
+    document.querySelectorAll("[data-theme-option]").forEach(button => button.addEventListener("click", () => {
+      preferences.theme = button.dataset.themeOption;
+      savePreferences(); applyAppearance(); updateSettingsPanel();
+    }));
+    document.querySelectorAll("[data-color]").forEach(button => button.addEventListener("click", () => {
+      preferences[preferences.theme === "pixel" ? "pixelColor" : "normalColor"] = button.dataset.color;
+      savePreferences(); applyAppearance(); updateSettingsPanel();
+    }));
+    $("theme-switch").addEventListener("click", event => {
+      event.preventDefault();
+      preferences.theme = arcadeMode ? "normal" : "pixel";
+      savePreferences(); applyAppearance(); updateSettingsPanel();
+    });
     $("difficulty-cancel").addEventListener("click", () => { state.pendingMode = null; state.pendingSet = null; state.pendingOrder = null; $("difficulty-backdrop").hidden = true; });
     $("order-cancel").addEventListener("click", () => { state.pendingSet = null; $("order-backdrop").hidden = true; });
     document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        if (!$("settings-backdrop").hidden) closeSettings();
+        else if (!$("difficulty-backdrop").hidden) $("difficulty-cancel").click();
+        else if (!$("order-backdrop").hidden) $("order-cancel").click();
+        return;
+      }
       if (state.view !== "quiz" || state.feedback || state.active?.stage !== "quiz") return;
       if (/^[1-4]$/.test(event.key)) selectOption(Number(event.key) - 1);
     });
