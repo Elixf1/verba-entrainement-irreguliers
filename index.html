@@ -201,6 +201,25 @@
     .status-pending { color: #929b94 !important; }
     .result-bottom { display: flex; justify-content: center; margin-top: 24px; }
     .empty-note { padding: 24px; color: var(--muted); font-size: 13px; }
+    body.arcade { --paper:#111a2b; --card:#18243a; --ink:#f4f0d2; --muted:#a4b5c7; --line:#31425d; --green:#65e572; --green-dark:#3ecb64; --mint:#203b45; --lime:#ffe66d; --shadow:7px 7px 0 #090d18; font-family:Consolas,"Lucida Console",monospace; image-rendering:pixelated; }
+    body.arcade .shell { max-width:1180px; }
+    body.arcade .topbar { border-bottom:3px solid #31425d; padding-bottom:15px; }
+    body.arcade .brand-mark, body.arcade .study-card, body.arcade .study-sticker, body.arcade .mode-card, body.arcade .difficulty-dialog, body.arcade .dashboard-strip, body.arcade .question-card, body.arcade .score-pill, body.arcade .option, body.arcade .result-hero, body.arcade .result-stat, body.arcade .achievement-card, body.arcade .translation-input { border-radius:0; border:3px solid #526a8a; box-shadow:4px 4px 0 #090d18; }
+    body.arcade .brand-mark, body.arcade .mode-icon, body.arcade .study-number, body.arcade .option-letter { border-radius:0; }
+    body.arcade .hero { border-radius:0; border:4px solid #526a8a; background:linear-gradient(135deg,#172942,#252447); box-shadow:7px 7px 0 #090d18; }
+    body.arcade .hero:after { border-radius:0; box-shadow:0 0 0 16px rgba(101,229,114,.06),0 0 0 32px rgba(101,229,114,.06); }
+    body.arcade h1, body.arcade h2, body.arcade .mode-card strong, body.arcade .study-verb { text-shadow:3px 3px 0 #090d18; letter-spacing:0; }
+    body.arcade .mode-card, body.arcade .difficulty-choice, body.arcade .option, body.arcade .secondary-button, body.arcade .primary-button { border-radius:0; border:3px solid #526a8a; box-shadow:3px 3px 0 #090d18; }
+    body.arcade .mode-card:hover, body.arcade .option:hover:not(:disabled), body.arcade .difficulty-choice:hover { transform:translate(-2px,-2px); box-shadow:5px 5px 0 #090d18; }
+    body.arcade .primary-button { background:#65e572; color:#112219; font-weight:900; text-transform:uppercase; }
+    body.arcade .difficulty-backdrop { background:rgba(5,9,20,.82); }
+    body.arcade .feedback { border-radius:0; border-width:3px; box-shadow:3px 3px 0 #090d18; }
+    body.arcade .achievement-card { animation:none; }
+    body.arcade .progress-track { border:2px solid #526a8a; border-radius:0; background:#0c1220; }
+    body.arcade .progress-fill { border-radius:0; }
+    body.arcade .top-note { color:#d8e7c8; }
+    .arcade-switch { padding:10px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--green); text-decoration:none; font-size:12px; font-weight:750; }
+    body.arcade .arcade-switch { border:3px solid #526a8a; border-radius:0; background:#18243a; color:#ffe66d; box-shadow:3px 3px 0 #090d18; text-transform:uppercase; }
     @media (max-width: 850px) {
       .hero { grid-template-columns: 1fr minmax(240px, .75fr); padding: 37px 34px; gap: 17px; }
       .mode-grid { grid-template-columns: repeat(2, 1fr); }
@@ -260,7 +279,7 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6.5c2.4-1.4 5.1-1.4 7.5 0v12c-2.4-1.4-5.1-1.4-7.5 0v-12Zm12 0c-1.4-.8-2.9-1.1-4.5-.9v12c1.6-.2 3.1.1 4.5.9v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10h1.8M9 13h1.8m4.2-2.7h1.1m-1.1 3h1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         <span>verba<span style="color:#8fa38f">.</span></span>
       </a>
-      <div class="top-note"><span class="online-dot"></span> Ton espace d'entraînement</div>
+      <div class="top-note"><span class="online-dot"></span><span id="theme-label">Ton espace d'entraînement</span><a class="arcade-switch" id="theme-switch" href="?arcade=1">Mode Pixel ▶</a></div>
     </header>
 
     <main>
@@ -343,12 +362,12 @@
     <section class="difficulty-dialog" role="dialog" aria-modal="true" aria-labelledby="difficulty-title">
       <div class="eyebrow"><span class="tiny-spark">✳</span> règle ton défi</div>
       <h2 id="difficulty-title">Choisis ta difficulté</h2>
-      <p>Plus le niveau monte, plus les propositions utilisent des formes proches de la bonne réponse.</p>
+      <p>Les pièges changent vraiment selon le niveau : de l’aide franche en Facile aux différences d’une seule lettre en McLouf.</p>
       <div class="difficulty-list">
-        <button class="difficulty-choice" data-difficulty="facile"><span class="difficulty-level">☀</span><span class="difficulty-copy"><strong>Facile</strong><small>Des réponses assez différentes pour prendre confiance.</small></span></button>
-        <button class="difficulty-choice" data-difficulty="moyen"><span class="difficulty-level">◈</span><span class="difficulty-copy"><strong>Moyen</strong><small>Un mélange de formes proches et de pièges classiques.</small></span></button>
-        <button class="difficulty-choice" data-difficulty="dur"><span class="difficulty-level">⚡</span><span class="difficulty-copy"><strong>Dur</strong><small>Des formes très proches, attention aux terminaisons.</small></span></button>
-        <button class="difficulty-choice" data-difficulty="ultime"><span class="difficulty-level">♛</span><span class="difficulty-copy"><strong>Ultime MAKHLOUF</strong><small>Les propositions les plus ressemblantes. À toi de jouer.</small></span></button>
+        <button class="difficulty-choice" data-difficulty="facile"><span class="difficulty-level">☀</span><span class="difficulty-copy"><strong>Facile</strong><small>Deux formes très faciles à écarter et un piège éloigné.</small></span></button>
+        <button class="difficulty-choice" data-difficulty="moyen"><span class="difficulty-level">◈</span><span class="difficulty-copy"><strong>Moyen</strong><small>Un piège proche et deux formes du même style.</small></span></button>
+        <button class="difficulty-choice" data-difficulty="dur"><span class="difficulty-level">⚡</span><span class="difficulty-copy"><strong>Dur</strong><small>Trois vrais couples de formes très proches.</small></span></button>
+        <button class="difficulty-choice" data-difficulty="ultime"><span class="difficulty-level">♛</span><span class="difficulty-copy"><strong>McLouf</strong><small>Chaque erreur diffère de la bonne réponse d’une seule lettre.</small></span></button>
       </div>
       <button class="difficulty-cancel" id="difficulty-cancel">Annuler</button>
     </section>
@@ -369,6 +388,12 @@
   <script>
   (() => {
     "use strict";
+    const arcadeMode = new URLSearchParams(location.search).get("arcade") === "1";
+    document.body.classList.toggle("arcade", arcadeMode);
+    document.title = arcadeMode ? "Verba Pixel — le défi des verbes" : "Verba — les verbes irréguliers anglais";
+    document.getElementById("theme-label").textContent = arcadeMode ? "MODE ARCADE · JOUE ET APPRENDS" : "Ton espace d'entraînement";
+    document.getElementById("theme-switch").textContent = arcadeMode ? "Mode normal ▶" : "Mode Pixel ▶";
+    document.getElementById("theme-switch").href = arcadeMode ? location.pathname : `${location.pathname}?arcade=1`;
     const verbs = [
       { infinitive: "awake", past: "awoke", participle: "awoken", translation: "se réveiller" },
       { infinitive: "be", past: "was/were", participle: "been", translation: "être" },
@@ -543,30 +568,50 @@
         .map(pair => ({ ...pair, similarity: (distanceRatio(pair.past, correct.past) + distanceRatio(pair.participle, correct.participle)) / 2 }));
       const ranked = validPairs.sort((a, b) => b.similarity - a.similarity);
       const take = (items, n) => shuffled(items).slice(0, n);
-      let picks;
+      let picks = [];
       if (difficulty === "facile") {
-        // The distractors use real pairs from the list, chosen from its least similar half.
-        picks = take(ranked.slice(Math.floor(ranked.length / 2)), 3);
+        picks = [
+          { past: `${correct.infinitive}s`, participle: `${correct.infinitive}s` },
+          { past: `${correct.infinitive}ing`, participle: `${correct.infinitive}ing` },
+          ...take(ranked.slice(Math.floor(ranked.length * .72)), 1)
+        ];
       } else if (difficulty === "moyen") {
-        // One close pair plus two middle-distance pairs make this a step above easy.
-        picks = [...take(ranked.slice(0, 5), 1), ...take(ranked.slice(5, 14), 2)];
+        picks = [...take(ranked.slice(0, 8), 1), ...take(ranked.slice(8, 24), 2)];
       } else if (difficulty === "dur") {
-        // All three distractors are the closest complete pairs in the supplied list.
         picks = take(ranked.slice(0, 3), 3);
       } else {
-        // Ultimate reuses only listed English forms, but recombines them into near-miss pairs.
-        const pasts = [...new Set(verbs.map(v => v.past))];
-        const participles = [...new Set(verbs.map(v => v.participle))];
-        const nearMisses = [];
-        for (const past of pasts) for (const participle of participles) {
-          if (pairKey(past, participle) === correctKey) continue;
-          const pastSimilarity = distanceRatio(past, correct.past);
-          const participleSimilarity = distanceRatio(participle, correct.participle);
-          nearMisses.push({ past, participle, similarity: (pastSimilarity + participleSimilarity) / 2 + (past === correct.past || participle === correct.participle ? .35 : 0) });
+        const knownForms = new Set(verbs.flatMap(v => [v.infinitive, v.past, v.participle]).flatMap(form => form.split("/")));
+        knownForms.add("dreamed"); knownForms.add("burned");
+        const replacements = ["a", "e", "i", "o", "u", "b", "d", "g", "m", "n", "r", "s", "t"];
+        const mutateOneLetter = (form, seed) => {
+          const parts = form.split("/");
+          const mutated = parts.map((part, partIndex) => {
+            if (partIndex > 0) return part;
+            const start = seed % part.length;
+            for (let offset = 0; offset < part.length; offset++) {
+              const pos = (start + offset) % part.length;
+              for (const replacement of replacements) {
+                if (replacement === part[pos]) continue;
+                const candidate = part.slice(0, pos) + replacement + part.slice(pos + 1);
+                if (!knownForms.has(candidate) && !knownForms.has(candidate.toLowerCase())) return { candidate, pos };
+              }
+            }
+            return { candidate: part + "x", pos: part.length };
+          });
+          return { value: mutated.map(x => x.candidate).join("/"), pos: mutated[0].pos };
+        };
+        const variants = [];
+        for (let seed = 0; variants.length < 3 && seed < 30; seed++) {
+          const field = seed % 2 === 0 ? "past" : "participle";
+          const option = { past: correct.past, participle: correct.participle };
+          option[field] = mutateOneLetter(correct[field], Math.floor(seed / 2) + Math.floor(seed / 8)).value;
+          const key = pairKey(option.past, option.participle);
+          if (key !== correctKey && !variants.some(item => pairKey(item.past, item.participle) === key)) variants.push(option);
         }
-        nearMisses.sort((a, b) => b.similarity - a.similarity);
-        picks = take(nearMisses.slice(0, 8), 3);
+        picks = variants;
       }
+      while (picks.length < 3) picks.push(...take(ranked, 3 - picks.length));
+      picks = picks.slice(0, 3);
       return shuffled([{ past: correct.past, participle: correct.participle, correct: true }, ...picks.map(pair => ({ past: pair.past, participle: pair.participle, correct: false }))]);
     }
     function persist() {
@@ -637,7 +682,7 @@
       const a = state.active, plan = currentPlan(), verb = byId[plan.verb], selectedVerbs = sets[a.set] || verbs, c = counts(selectedVerbs);
       if (!plan) { finishRun(); return; }
       const progress = progressInfo();
-      const levelName = { facile: "Facile", moyen: "Moyen", dur: "Dur", ultime: "Ultime MAKHLOUF" }[a.difficulty] || "Moyen";
+      const levelName = { facile: "Facile", moyen: "Moyen", dur: "Dur", ultime: "McLouf" }[a.difficulty] || "Moyen";
       $("mode-badge").textContent = `${setNames[a.set] || modeNames[a.mode]} · ${a.order === "ordered" ? "Dans l’ordre" : "Aléatoire"} · ${levelName}`;
       $("step-label").textContent = `Verbe ${a.index + 1} sur ${a.queue.length}`;
       $("step-percent").textContent = `${progress.percentage} %`;
@@ -646,7 +691,7 @@
       if (a.stage === "quiz") {
         state.options = makeOptions(verb, a.difficulty); state.feedback = null; state.selectedOption = null;
         $("question-card").innerHTML = `<div class="eyebrow"><span class="tiny-spark">✳</span> question ${String(a.index + 1).padStart(2, "0")} · formes anglaises</div>
-          <h1>${verb.infinitive}</h1><p class="question-hint">Choisis le prétérit et le participe passé qui correspondent à cet infinitif.</p>
+          <h1>${verb.infinitive}</h1><p class="question-hint">Choisis le prétérit et le participe passé qui correspondent à cet infinitif.${arcadeMode ? " Appuie sur 1, 2, 3 ou 4 au clavier." : ""}</p>
           <div class="option-list">${state.options.map((o, i) => `<button class="option" data-option="${i}" aria-label="Réponse ${String.fromCharCode(65 + i)} : ${o.past}, ${o.participle}"><span class="option-letter">${String.fromCharCode(65 + i)}</span><span class="option-text">${o.past}<span style="color:#a4ada6;font-weight:450"> — </span>${o.participle}</span></button>`).join("")}</div>
           <div class="feedback" id="answer-feedback" hidden></div><div class="card-actions" id="quiz-action" hidden><button class="primary-button" id="quiz-continue">Continuer <span aria-hidden="true">→</span></button></div>`;
         document.querySelectorAll("[data-option]").forEach(button => button.addEventListener("click", () => selectOption(Number(button.dataset.option))));
@@ -766,6 +811,10 @@
     }));
     $("difficulty-cancel").addEventListener("click", () => { state.pendingMode = null; state.pendingSet = null; state.pendingOrder = null; $("difficulty-backdrop").hidden = true; });
     $("order-cancel").addEventListener("click", () => { state.pendingSet = null; $("order-backdrop").hidden = true; });
+    document.addEventListener("keydown", event => {
+      if (state.view !== "quiz" || state.feedback || state.active?.stage !== "quiz") return;
+      if (/^[1-4]$/.test(event.key)) selectOption(Number(event.key) - 1);
+    });
     $("resume-button").addEventListener("click", resume);
     $("leave-button").addEventListener("click", () => {
       if (state.feedback && !state.checkpoint) { finishRun(); return; }
