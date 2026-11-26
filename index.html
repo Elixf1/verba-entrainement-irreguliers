@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f4">
-  <meta name="description" content="Une application interactive pour mémoriser 20 verbes irréguliers anglais.">
+    <meta name="description" content="Une application interactive pour mémoriser 40 verbes irréguliers anglais.">
   <title>Verba — les verbes irréguliers anglais</title>
   <style>
     :root {
@@ -271,7 +271,7 @@
             <h1>Les bons réflexes,<br><em>un verbe à la fois.</em></h1>
             <p class="lead">Entraîne-toi à reconnaître les formes et à retrouver leur sens. Quelques minutes suffisent pour mieux les retenir.</p>
             <div class="stat-row">
-              <span class="stat-item"><span class="stat-icon">↗</span> 20 verbes essentiels</span>
+              <span class="stat-item"><span class="stat-icon">↗</span> 40 verbes à apprendre</span>
               <span class="stat-sep"></span>
               <span class="stat-item"><span class="stat-icon">◷</span> à ton rythme</span>
             </div>
@@ -294,21 +294,17 @@
           <p class="section-caption">Tu peux avancer à ton rythme, sans limite de temps.</p>
         </div>
         <div class="mode-grid">
-          <button class="mode-card" data-mode="training">
+          <button class="mode-card" data-set="first">
             <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.8A2.8 2.8 0 0 1 7.8 3H20v17H7.8A2.8 2.8 0 0 1 5 17.2V5.8Z" stroke="currentColor" stroke-width="1.7"/><path d="M5 17.2A2.8 2.8 0 0 1 7.8 14.4H20M9 7h7m-7 3h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <strong>Entraînement complet</strong><small>Les 20 verbes, avec QCM et traduction.</small><span class="mode-arrow">↗</span>
+            <strong>Série 1 · les 20 premiers</strong><small>Joue dans l’ordre ou mélange les 20 premiers verbes.</small><span class="mode-arrow">↗</span>
           </button>
-          <button class="mode-card" data-mode="random">
+          <button class="mode-card" data-set="second">
             <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 3h4v4M3 7h2.5c5.2 0 7.8 10 13 10H21m-4 4h4v-4M3 17h2.5c1.6 0 2.9-1.1 4-2.7M14.5 9.7C15.6 8.1 16.9 7 18 7h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <strong>Dans le désordre</strong><small>Les 20 verbes dans un nouvel ordre à chaque fois.</small><span class="mode-arrow">↗</span>
+            <strong>Série 2 · les 20 nouveaux</strong><small>Joue dans l’ordre ou mélange les 20 nouveaux verbes.</small><span class="mode-arrow">↗</span>
           </button>
-          <button class="mode-card" data-mode="review" id="review-mode">
-            <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5A8 8 0 1 1 17.7 6M20 4v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12.2 11 14l4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <strong>Réviser mes erreurs</strong><small>Revois seulement les questions à retravailler.</small><span class="mode-arrow">↗</span>
-          </button>
-          <button class="mode-card" data-mode="translations" id="translations-mode">
-            <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5h10M9 3v2.5m4.7 0c-.6 4.2-3.4 7.6-7.7 9.2M7 8.2c1.2 2.5 3.4 4.6 6.2 5.8M13 20l4-10 4 10m-6.7-3h5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <strong>Retravailler les traductions</strong><small>Retente uniquement les sens encore hésitants.</small><span class="mode-arrow">↗</span>
+          <button class="mode-card" data-set="all">
+            <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 3h4v4M3 7h2.5c5.2 0 7.8 10 13 10H21m-4 4h4v-4M3 17h2.5c1.6 0 2.9-1.1 4-2.7M14.5 9.7C15.6 8.1 16.9 7 18 7h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <strong>Défi des 40 · mélangés</strong><small>Les deux séries réunies, dans un ordre aléatoire.</small><span class="mode-arrow">↗</span>
           </button>
         </div>
         <div class="saved-panel" id="resume-panel" hidden>
@@ -316,7 +312,7 @@
           <button class="text-button" id="resume-button">Reprendre la séance →</button>
         </div>
         <div class="dashboard-strip">
-          <div><div class="dash-label">Tes acquis</div><div class="dash-score"><span id="home-qcm">0</span> <span>/</span> 20 au QCM <span style="padding:0 8px">·</span> <span id="home-translation">0</span> <span>/</span> 20 en traduction</div></div>
+          <div><div class="dash-label">Tes acquis</div><div class="dash-score"><span id="home-qcm">0</span> <span>/</span> 40 au QCM <span style="padding:0 8px">·</span> <span id="home-translation">0</span> <span>/</span> 40 en traduction</div></div>
           <div class="dash-progress"><div class="progress-meta"><span>Verbes maîtrisés</span><span id="mastery-label">0 / 20</span></div><div class="progress-track"><div class="progress-fill" id="mastery-progress"></div></div></div>
         </div>
         <p class="footnote">Tes réponses sont enregistrées sur cet appareil pendant ta progression.</p>
@@ -347,7 +343,7 @@
     <section class="difficulty-dialog" role="dialog" aria-modal="true" aria-labelledby="difficulty-title">
       <div class="eyebrow"><span class="tiny-spark">✳</span> règle ton défi</div>
       <h2 id="difficulty-title">Choisis ta difficulté</h2>
-      <p>Plus le niveau monte, plus les formes proposées se ressemblent. Les 20 verbes restent les mêmes.</p>
+      <p>Plus le niveau monte, plus les propositions utilisent des formes proches de la bonne réponse.</p>
       <div class="difficulty-list">
         <button class="difficulty-choice" data-difficulty="facile"><span class="difficulty-level">☀</span><span class="difficulty-copy"><strong>Facile</strong><small>Des réponses assez différentes pour prendre confiance.</small></span></button>
         <button class="difficulty-choice" data-difficulty="moyen"><span class="difficulty-level">◈</span><span class="difficulty-copy"><strong>Moyen</strong><small>Un mélange de formes proches et de pièges classiques.</small></span></button>
@@ -355,6 +351,18 @@
         <button class="difficulty-choice" data-difficulty="ultime"><span class="difficulty-level">♛</span><span class="difficulty-copy"><strong>Ultime MAKHLOUF</strong><small>Les propositions les plus ressemblantes. À toi de jouer.</small></span></button>
       </div>
       <button class="difficulty-cancel" id="difficulty-cancel">Annuler</button>
+    </section>
+  </div>
+  <div class="difficulty-backdrop" id="order-backdrop" hidden>
+    <section class="difficulty-dialog" role="dialog" aria-modal="true" aria-labelledby="order-title">
+      <div class="eyebrow"><span class="tiny-spark">✳</span> choisis ton parcours</div>
+      <h2 id="order-title">Dans quel ordre ?</h2>
+      <p>Tu peux suivre la liste ou mélanger les verbes avant de commencer.</p>
+      <div class="difficulty-list">
+        <button class="difficulty-choice" data-order="ordered"><span class="difficulty-level">☰</span><span class="difficulty-copy"><strong>Dans l’ordre</strong><small>Du premier au dernier verbe de la série.</small></span></button>
+        <button class="difficulty-choice" data-order="random"><span class="difficulty-level">⤨</span><span class="difficulty-copy"><strong>Aléatoire</strong><small>Un nouvel ordre à chaque partie.</small></span></button>
+      </div>
+      <button class="difficulty-cancel" id="order-cancel">Annuler</button>
     </section>
   </div>
 
@@ -381,7 +389,27 @@
       { infinitive: "buy", past: "bought", participle: "bought", translation: "acheter" },
       { infinitive: "catch", past: "caught", participle: "caught", translation: "attraper" },
       { infinitive: "choose", past: "chose", participle: "chosen", translation: "choisir" },
-      { infinitive: "come", past: "came", participle: "come", translation: "venir" }
+      { infinitive: "come", past: "came", participle: "come", translation: "venir" },
+      { infinitive: "cost", past: "cost", participle: "cost", translation: "coûter" },
+      { infinitive: "cut", past: "cut", participle: "cut", translation: "couper" },
+      { infinitive: "deal", past: "dealt", participle: "dealt", translation: "distribuer" },
+      { infinitive: "dig", past: "dug", participle: "dug", translation: "creuser" },
+      { infinitive: "do", past: "did", participle: "done", translation: "faire" },
+      { infinitive: "draw", past: "drew", participle: "drawn", translation: "dessiner" },
+      { infinitive: "dream", past: "dreamt", participle: "dreamt", translation: "rêver" },
+      { infinitive: "drink", past: "drank", participle: "drunk", translation: "boire" },
+      { infinitive: "drive", past: "drove", participle: "driven", translation: "conduire" },
+      { infinitive: "eat", past: "ate", participle: "eaten", translation: "manger" },
+      { infinitive: "fall", past: "fell", participle: "fallen", translation: "tomber" },
+      { infinitive: "feed", past: "fed", participle: "fed", translation: "nourrir" },
+      { infinitive: "feel", past: "felt", participle: "felt", translation: "(res)sentir" },
+      { infinitive: "fight", past: "fought", participle: "fought", translation: "combattre" },
+      { infinitive: "find", past: "found", participle: "found", translation: "trouver" },
+      { infinitive: "fly", past: "flew", participle: "flown", translation: "voler" },
+      { infinitive: "forbid", past: "forbade", participle: "forbidden", translation: "interdire" },
+      { infinitive: "forget", past: "forgot", participle: "forgotten", translation: "oublier" },
+      { infinitive: "forgive", past: "forgave", participle: "forgiven", translation: "pardonner" },
+      { infinitive: "freeze", past: "froze", participle: "frozen", translation: "geler" }
     ];
     const aliases = {
       awake: ["se réveiller", "se réveille", "se réveillé", "se réveillait", "s'éveiller", "s'éveille", "s'éveillé"],
@@ -403,7 +431,27 @@
       buy: ["acheter", "acheté", "achète", "achete"],
       catch: ["attraper", "attrapé", "saisir", "saisi", "capturer", "capturé"],
       choose: ["choisir", "choisi", "choisit"],
-      come: ["venir", "venu", "venue", "venus", "venues", "vient", "viens", "venait", "arriver", "arrivé"]
+      come: ["venir", "venu", "venue", "venus", "venues", "vient", "viens", "venait", "arriver", "arrivé"],
+      cost: ["coûter", "coute", "coûte", "coûté", "couté"],
+      cut: ["couper", "coupé", "coupe", "trancher", "tranché"],
+      deal: ["distribuer", "distribué", "distribue", "traiter", "traité", "s'occuper de", "s'occuper"],
+      dig: ["creuser", "creusé", "creuse", "fouiller", "fouillé"],
+      do: ["faire", "fait", "fais", "faisait", "effectuer", "effectué"],
+      draw: ["dessiner", "dessiné", "dessine", "tracer", "tracé", "tirer", "tiré"],
+      dream: ["rêver", "rever", "rêvé", "reve", "rêvait", "songer", "songé"],
+      drink: ["boire", "bu", "bois", "buvait"],
+      drive: ["conduire", "conduit", "conduis", "piloter", "piloté"],
+      eat: ["manger", "mangé", "mange", "se nourrir"],
+      fall: ["tomber", "tombé", "tombe", "chuter", "chuté"],
+      feed: ["nourrir", "nourri", "nourrie", "alimenter", "alimenté"],
+      feel: ["sentir", "ressentir", "ressenti", "ressentie", "senti", "sentie", "éprouver", "éprouvé"],
+      fight: ["combattre", "combattu", "se battre", "battre", "battu", "lutter", "lutté"],
+      find: ["trouver", "trouvé", "trouve", "retrouver", "retrouvé"],
+      fly: ["voler", "volé", "vole", "s'envoler", "s'envole"],
+      forbid: ["interdire", "interdit", "interdite", "défendre", "défendu", "prohiber", "prohibé"],
+      forget: ["oublier", "oublié", "oublie"],
+      forgive: ["pardonner", "pardonné", "pardonne", "excuser", "excusé"],
+      freeze: ["geler", "gelé", "gèle", "congeler", "congelé", "figer", "figé"]
     };
     const nearMisses = {
       bet: ["parler", "parle"],
@@ -412,12 +460,14 @@
       bring: ["emporter", "emporté"],
       come: ["tenir", "tient", "tenu"]
     };
-    const storeKey = "verba-session-v1";
+    const storeKey = "verba-session-v2";
+    const sets = { first: verbs.slice(0, 20), second: verbs.slice(20), all: verbs };
+    const setNames = { first: "Série 1 · les 20 premiers", second: "Série 2 · les 20 nouveaux", all: "Défi des 40 · mélangés" };
     const emptyRecords = () => Object.fromEntries(verbs.map(v => [v.infinitive, { quiz: false, translation: false }]));
     const freshState = () => ({ records: emptyRecords(), active: null });
     let saved = freshState();
     try {
-      const raw = JSON.parse(localStorage.getItem(storeKey) || "null");
+      const raw = JSON.parse(localStorage.getItem(storeKey) || localStorage.getItem("verba-session-v1") || "null");
       if (raw && raw.records && typeof raw.records === "object") {
         saved.records = emptyRecords();
         for (const v of verbs) {
@@ -427,15 +477,15 @@
         if (raw.active && Array.isArray(raw.active.queue) && raw.active.queue.length && Number.isInteger(raw.active.index)) {
           const queue = raw.active.queue.filter(item => verbs.some(v => v.infinitive === item.verb) && (item.quiz || item.translation));
           if (queue.length && raw.active.index < queue.length) {
-            saved.active = { mode: raw.active.mode, difficulty: raw.active.difficulty || "moyen", queue, index: Math.max(0, raw.active.index), stage: raw.active.stage === "translation" ? "translation" : "quiz" };
+            saved.active = { mode: raw.active.mode === "random" ? "training" : raw.active.mode, set: raw.active.set || "first", order: raw.active.order || "ordered", difficulty: raw.active.difficulty || "moyen", queue, index: Math.max(0, raw.active.index), stage: raw.active.stage === "translation" ? "translation" : "quiz" };
           }
         }
       }
     } catch (_) { saved = freshState(); }
     const copySession = session => session ? { ...session, queue: session.queue.map(item => ({ ...item })) } : null;
-    const state = { view: "home", records: saved.records, active: saved.active, checkpoint: copySession(saved.active), feedback: null, selectedOption: null, options: [], pendingMode: null };
+    const state = { view: "home", records: saved.records, active: saved.active, checkpoint: copySession(saved.active), lastRun: null, feedback: null, selectedOption: null, options: [], pendingMode: null, pendingSet: null, pendingOrder: null };
     const byId = Object.fromEntries(verbs.map(v => [v.infinitive, v]));
-    const modeNames = { training: "Entraînement complet", random: "Dans le désordre", review: "Révision des erreurs", translations: "Traductions à retravailler" };
+    const modeNames = { training: "Entraînement", review: "Révision des erreurs", translations: "Traductions à retravailler" };
     const $ = id => document.getElementById(id);
     const normalize = value => String(value || "").toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
     const shuffled = arr => {
@@ -523,18 +573,14 @@
       try { localStorage.setItem(storeKey, JSON.stringify({ records: state.records, active: state.checkpoint })); } catch (_) { /* Session still works if storage is unavailable. */ }
       renderHomeStats();
     }
-    function counts() {
-      return { quiz: verbs.filter(v => state.records[v.infinitive]?.quiz).length, translation: verbs.filter(v => state.records[v.infinitive]?.translation).length };
+    function counts(list = verbs) {
+      return { quiz: list.filter(v => state.records[v.infinitive]?.quiz).length, translation: list.filter(v => state.records[v.infinitive]?.translation).length };
     }
     function renderHomeStats() {
       const c = counts();
       const mastered = verbs.filter(v => state.records[v.infinitive]?.quiz && state.records[v.infinitive]?.translation).length;
       $("home-qcm").textContent = c.quiz; $("home-translation").textContent = c.translation;
-      $("mastery-label").textContent = `${mastered} / 20`; $("mastery-progress").style.width = `${mastered * 5}%`;
-      const reviewCount = verbs.filter(v => !state.records[v.infinitive]?.quiz || !state.records[v.infinitive]?.translation).length;
-      const translationCount = verbs.filter(v => !state.records[v.infinitive]?.translation).length;
-      $("review-mode").disabled = reviewCount === 0;
-      $("translations-mode").disabled = translationCount === 0;
+      $("mastery-label").textContent = `${mastered} / 40`; $("mastery-progress").style.width = `${mastered / 40 * 100}%`;
       $("resume-panel").hidden = !(state.checkpoint || state.active);
     }
     function setView(view) {
@@ -542,27 +588,30 @@
       for (const name of ["home", "quiz", "results"]) $(name).hidden = name !== view;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function makeQueue(mode) {
-      if (mode === "training" || mode === "random") {
-        const list = mode === "random" ? shuffled(verbs) : [...verbs];
+    function makeQueue(mode, setKey = "all", order = "random") {
+      const selected = sets[setKey] || verbs;
+      if (mode === "training") {
+        const list = order === "random" ? shuffled(selected) : [...selected];
         return list.map(v => ({ verb: v.infinitive, quiz: true, translation: true }));
       }
-      return verbs.map(v => {
+      return selected.map(v => {
         const r = state.records[v.infinitive];
         return { verb: v.infinitive, quiz: mode === "review" && !r.quiz, translation: !r.translation };
       }).filter(plan => plan.quiz || plan.translation);
     }
-    function startMode(mode, difficulty) {
-      if ((mode === "training" || mode === "random") && !difficulty) {
+    function startMode(mode, setKey = "all", order = "random", difficulty) {
+      if (mode === "training" && !difficulty) {
         state.pendingMode = mode;
+        state.pendingSet = setKey;
+        state.pendingOrder = order;
         $("difficulty-backdrop").hidden = false;
         return;
       }
       $("difficulty-backdrop").hidden = true;
-      if (mode === "training" || mode === "random") state.records = emptyRecords();
-      const queue = makeQueue(mode);
+      if (mode === "training") state.records = emptyRecords();
+      const queue = makeQueue(mode, setKey, order);
       if (!queue.length) return;
-      state.active = { mode, difficulty: difficulty || "moyen", queue, index: 0, stage: queue[0].quiz ? "quiz" : "translation" };
+      state.active = { mode, set: setKey, order, difficulty: difficulty || "moyen", queue, index: 0, stage: queue[0].quiz ? "quiz" : "translation" };
       state.checkpoint = copySession(state.active);
       state.feedback = null; state.selectedOption = null; state.options = [];
       persist(); setView("quiz"); renderQuestion();
@@ -585,15 +634,15 @@
     }
     function renderQuestion() {
       if (!state.active) return;
-      const a = state.active, plan = currentPlan(), verb = byId[plan.verb], c = counts();
+      const a = state.active, plan = currentPlan(), verb = byId[plan.verb], selectedVerbs = sets[a.set] || verbs, c = counts(selectedVerbs);
       if (!plan) { finishRun(); return; }
       const progress = progressInfo();
       const levelName = { facile: "Facile", moyen: "Moyen", dur: "Dur", ultime: "Ultime MAKHLOUF" }[a.difficulty] || "Moyen";
-      $("mode-badge").textContent = `${modeNames[a.mode] || modeNames.training} · ${levelName}`;
+      $("mode-badge").textContent = `${setNames[a.set] || modeNames[a.mode]} · ${a.order === "ordered" ? "Dans l’ordre" : "Aléatoire"} · ${levelName}`;
       $("step-label").textContent = `Verbe ${a.index + 1} sur ${a.queue.length}`;
       $("step-percent").textContent = `${progress.percentage} %`;
       $("quiz-progress-fill").style.width = `${progress.percentage}%`;
-      $("quiz-score").textContent = `${c.quiz}/20`; $("translation-score").textContent = `${c.translation}/20`;
+      $("quiz-score").textContent = `${c.quiz}/${selectedVerbs.length}`; $("translation-score").textContent = `${c.translation}/${selectedVerbs.length}`;
       if (a.stage === "quiz") {
         state.options = makeOptions(verb, a.difficulty); state.feedback = null; state.selectedOption = null;
         $("question-card").innerHTML = `<div class="eyebrow"><span class="tiny-spark">✳</span> question ${String(a.index + 1).padStart(2, "0")} · formes anglaises</div>
@@ -628,7 +677,7 @@
       box.innerHTML = `<span class="feedback-mark">${isCorrect ? "✓" : "!"}</span><div class="feedback-copy"><strong>${isCorrect ? "Bonne réponse !" : "Pas tout à fait."}</strong><p>${isCorrect ? "Tu as reconnu les deux formes." : `La bonne réponse était <b>${verb.past} — ${verb.participle}</b>.`}</p></div>`;
       state.checkpoint = nextAfterAnswer("quiz");
       $("quiz-action").hidden = false; $("quiz-continue").addEventListener("click", continueStep);
-      $("quiz-score").textContent = `${counts().quiz}/20`;
+      $("quiz-score").textContent = `${counts(sets[state.active.set] || verbs).quiz}/${(sets[state.active.set] || verbs).length}`;
       persist();
     }
     function submitTranslation() {
@@ -642,7 +691,7 @@
       state.checkpoint = nextAfterAnswer("translation");
       $("translation-action").hidden = false;
       $("translation-continue").addEventListener("click", continueStep);
-      $("translation-score").textContent = `${counts().translation}/20`;
+      $("translation-score").textContent = `${counts(sets[state.active.set] || verbs).translation}/${(sets[state.active.set] || verbs).length}`;
       persist();
     }
     function nextAfterAnswer(stage) {
@@ -662,48 +711,61 @@
       persist(); renderQuestion();
     }
     function finishRun() {
-      state.active = null; state.checkpoint = null; state.feedback = null; state.selectedOption = null; state.options = [];
+      state.lastRun = state.active; state.active = null; state.checkpoint = null; state.feedback = null; state.selectedOption = null; state.options = [];
       persist(); renderResults(); setView("results");
     }
     function statusCell(ok) { return ok ? '<span class="status-ok">Réussi</span>' : '<span class="status-no">À revoir</span>'; }
     function renderResults() {
-      const c = counts();
-      const mastered = verbs.filter(v => state.records[v.infinitive].quiz && state.records[v.infinitive].translation);
-      const revisit = verbs.filter(v => !state.records[v.infinitive].quiz || !state.records[v.infinitive].translation);
-      const notMastered = verbs.filter(v => !state.records[v.infinitive].quiz || !state.records[v.infinitive].translation);
-      const title = mastered.length === 20 ? "Tout est maîtrisé !" : mastered.length >= 14 ? "Très belle progression !" : mastered.length >= 7 ? "Les bases se construisent." : "Chaque essai te fait avancer.";
+      const run = state.lastRun || { set: "all", order: "random" };
+      const list = sets[run.set] || verbs, total = list.length, c = counts(list);
+      const mastered = list.filter(v => state.records[v.infinitive].quiz && state.records[v.infinitive].translation);
+      const revisit = list.filter(v => !state.records[v.infinitive].quiz || !state.records[v.infinitive].translation);
+      const notMastered = revisit;
+      const title = mastered.length === total ? "Tout est maîtrisé !" : mastered.length >= total * .7 ? "Très belle progression !" : mastered.length >= total * .35 ? "Les bases se construisent." : "Chaque essai te fait avancer.";
       const awardFor = score => {
-        if (score >= 18) return { tier: "Couronne", style: "crown", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Couronne dorée"><path d="M9 47h46l-4-27-13 11-6-20-8 20-13-11-2 27Z" fill="#e8b83c" stroke="#a87814" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 51h38" stroke="#a87814" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="18" r="4" fill="#f8df7a"/><circle cx="55" cy="17" r="4" fill="#f8df7a"/><circle cx="32" cy="9" r="4" fill="#f8df7a"/></svg>' };
-        if (score >= 16) return { tier: "Médaille d’argent", style: "silver", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Médaille d’argent"><path d="m18 5 14 8 14-8v22H18V5Z" fill="#8295ae"/><circle cx="32" cy="36" r="19" fill="#dce3eb" stroke="#8190a1" stroke-width="3"/><circle cx="32" cy="36" r="12" fill="#f7f9fc" stroke="#abb7c5" stroke-width="2"/><path d="m32 27 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9L32 27Z" fill="#8493a6"/></svg>' };
-        if (score >= 13) return { tier: "Médaille de bronze", style: "bronze", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Médaille de bronze"><path d="m18 5 14 8 14-8v22H18V5Z" fill="#bd8051"/><circle cx="32" cy="36" r="19" fill="#e9c29f" stroke="#ad7044" stroke-width="3"/><circle cx="32" cy="36" r="12" fill="#fff8f1" stroke="#d6a47f" stroke-width="2"/><path d="m32 27 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9L32 27Z" fill="#b87b50"/></svg>' };
+        const ratio = score / total;
+        if (ratio >= .9) return { tier: "Couronne", style: "crown", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Couronne dorée"><path d="M9 47h46l-4-27-13 11-6-20-8 20-13-11-2 27Z" fill="#e8b83c" stroke="#a87814" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 51h38" stroke="#a87814" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="18" r="4" fill="#f8df7a"/><circle cx="55" cy="17" r="4" fill="#f8df7a"/><circle cx="32" cy="9" r="4" fill="#f8df7a"/></svg>' };
+        if (ratio >= .8) return { tier: "Médaille d’argent", style: "silver", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Médaille d’argent"><path d="m18 5 14 8 14-8v22H18V5Z" fill="#8295ae"/><circle cx="32" cy="36" r="19" fill="#dce3eb" stroke="#8190a1" stroke-width="3"/><circle cx="32" cy="36" r="12" fill="#f7f9fc" stroke="#abb7c5" stroke-width="2"/><path d="m32 27 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9L32 27Z" fill="#8493a6"/></svg>' };
+        if (ratio >= .65) return { tier: "Médaille de bronze", style: "bronze", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Médaille de bronze"><path d="m18 5 14 8 14-8v22H18V5Z" fill="#bd8051"/><circle cx="32" cy="36" r="19" fill="#e9c29f" stroke="#ad7044" stroke-width="3"/><circle cx="32" cy="36" r="12" fill="#fff8f1" stroke="#d6a47f" stroke-width="2"/><path d="m32 27 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9L32 27Z" fill="#b87b50"/></svg>' };
         return { tier: "On s’accroche !", style: "cry", art: '<svg class="achievement-art" viewBox="0 0 64 64" role="img" aria-label="Visage qui pleure"><circle cx="32" cy="31" r="23" fill="#ffd96c" stroke="#d59d3b" stroke-width="2.5"/><path d="M22 26h3m14 0h3" stroke="#55422c" stroke-width="4" stroke-linecap="round"/><path d="M20 32c1 7 4 9 6 6m18-6c-1 7-4 9-6 6" fill="#79c8ef" stroke="#439bc7" stroke-width="1.5"/><path d="M25 45c3-6 11-6 14 0" fill="none" stroke="#704936" stroke-width="3" stroke-linecap="round"/><path d="M19 26c2-3 5-4 8-2m10 0c3-2 6-1 8 2" fill="none" stroke="#704936" stroke-width="2.5" stroke-linecap="round"/></svg>' };
       };
       const rewardCard = (label, score) => {
         const reward = awardFor(score);
-        return `<div class="achievement-card achievement-${reward.style}">${reward.art}<div><strong>${reward.tier}</strong><span>${label} · ${score}/20</span></div></div>`;
+        return `<div class="achievement-card achievement-${reward.style}">${reward.art}<div><strong>${reward.tier}</strong><span>${label} · ${score}/${total}</span></div></div>`;
       };
-      const tableRows = verbs.map(v => {
+      const tableRows = list.map(v => {
         const r = state.records[v.infinitive];
         return `<tr><td>${v.infinitive}</td><td>${v.past}</td><td>${v.participle}</td><td>${v.translation}</td><td>${statusCell(r.quiz)}</td><td>${statusCell(r.translation)}</td></tr>`;
       }).join("");
-      $("results-content").innerHTML = `<div class="result-hero"><div class="eyebrow"><span class="tiny-spark">✳</span> séance terminée</div><h1>${title}</h1><p>Voici où tu en es sur les 20 verbes. Tu peux refaire un parcours ou cibler ce qui mérite encore un peu de pratique.</p>
+      $("results-content").innerHTML = `<div class="result-hero"><div class="eyebrow"><span class="tiny-spark">✳</span> séance terminée · ${setNames[run.set]}</div><h1>${title}</h1><p>Voici tes résultats sur cette série de ${total} verbes. Tu peux rejouer ou cibler les erreurs.</p>
         <div class="achievement-grid" aria-label="Récompenses par épreuve">${rewardCard("QCM", c.quiz)}${rewardCard("Traduction", c.translation)}</div>
-        <div class="final-score"><div class="score-total">${c.quiz + c.translation}<small>/40</small></div><div class="score-breakdown"><span>QCM <b>${c.quiz} / 20</b></span><span>Traductions <b>${c.translation} / 20</b></span></div></div>
-        <div class="result-actions"><button class="primary-button" id="restart-button">Recommencer les 20 verbes <span aria-hidden="true">↻</span></button><button class="secondary-button" id="retry-errors" ${revisit.length ? "" : "disabled"}>Réviser les erreurs${revisit.length ? ` · ${revisit.length}` : ""}</button><button class="secondary-button" id="retry-translations" ${verbs.some(v => !state.records[v.infinitive].translation) ? "" : "disabled"}>Refaire les traductions ratées</button></div></div>
-        <div class="result-sections"><div class="result-stat"><small>Verbes maîtrisés</small><strong>${mastered.length} sur 20</strong><p>${mastered.length ? mastered.map(v => v.infinitive).join(" · ") : "Aucun pour l'instant."}</p></div><div class="result-stat"><small>À retravailler</small><strong>${notMastered.length} sur 20</strong><p>${notMastered.length ? notMastered.map(v => v.infinitive).join(" · ") : "Tout est réussi."}</p></div></div>
+        <div class="final-score"><div class="score-total">${c.quiz + c.translation}<small>/${total * 2}</small></div><div class="score-breakdown"><span>QCM <b>${c.quiz} / ${total}</b></span><span>Traductions <b>${c.translation} / ${total}</b></span></div></div>
+        <div class="result-actions"><button class="primary-button" id="restart-button">Rejouer cette série <span aria-hidden="true">↻</span></button><button class="secondary-button" id="retry-errors" ${revisit.length ? "" : "disabled"}>Réviser les erreurs${revisit.length ? ` · ${revisit.length}` : ""}</button><button class="secondary-button" id="retry-translations" ${list.some(v => !state.records[v.infinitive].translation) ? "" : "disabled"}>Refaire les traductions ratées</button></div></div>
+        <div class="result-sections"><div class="result-stat"><small>Verbes maîtrisés</small><strong>${mastered.length} sur ${total}</strong><p>${mastered.length ? mastered.map(v => v.infinitive).join(" · ") : "Aucun pour l'instant."}</p></div><div class="result-stat"><small>À retravailler</small><strong>${notMastered.length} sur ${total}</strong><p>${notMastered.length ? notMastered.map(v => v.infinitive).join(" · ") : "Tout est réussi."}</p></div></div>
         <div class="recap-heading"><h2>Le récapitulatif</h2><p>Les bonnes formes sont affichées pour chaque verbe.</p></div>
         <div class="recap-table-wrap"><table class="recap-table"><thead><tr><th>Infinitif</th><th>Prétérit</th><th>Participe passé</th><th>Traduction</th><th>QCM</th><th>Sens</th></tr></thead><tbody>${tableRows}</tbody></table></div>
         <div class="result-bottom"><button class="back-button" id="results-home">← Retour au tableau de bord</button></div>`;
-      $("restart-button").addEventListener("click", () => { state.records = emptyRecords(); persist(); startMode("training"); });
-      $("retry-errors").addEventListener("click", () => startMode("review"));
-      $("retry-translations").addEventListener("click", () => startMode("translations"));
+      $("restart-button").addEventListener("click", () => { state.records = emptyRecords(); persist(); startMode("training", run.set, run.order); });
+      $("retry-errors").addEventListener("click", () => startMode("review", run.set, run.order));
+      $("retry-translations").addEventListener("click", () => startMode("translations", run.set, run.order));
       $("results-home").addEventListener("click", () => { setView("home"); renderHomeStats(); });
     }
-    document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => startMode(button.dataset.mode)));
-    document.querySelectorAll("[data-difficulty]").forEach(button => button.addEventListener("click", () => {
-      const mode = state.pendingMode || "training"; state.pendingMode = null; startMode(mode, button.dataset.difficulty);
+    document.querySelectorAll("[data-set]").forEach(button => button.addEventListener("click", () => {
+      const setKey = button.dataset.set;
+      if (setKey === "all") startMode("training", "all", "random");
+      else { state.pendingSet = setKey; $("order-backdrop").hidden = false; }
     }));
-    $("difficulty-cancel").addEventListener("click", () => { state.pendingMode = null; $("difficulty-backdrop").hidden = true; });
+    document.querySelectorAll("[data-order]").forEach(button => button.addEventListener("click", () => {
+      const setKey = state.pendingSet || "first";
+      state.pendingSet = null; $("order-backdrop").hidden = true;
+      startMode("training", setKey, button.dataset.order);
+    }));
+    document.querySelectorAll("[data-difficulty]").forEach(button => button.addEventListener("click", () => {
+      const mode = state.pendingMode || "training", setKey = state.pendingSet || "all", order = state.pendingOrder || "random";
+      state.pendingMode = null; state.pendingSet = null; state.pendingOrder = null; startMode(mode, setKey, order, button.dataset.difficulty);
+    }));
+    $("difficulty-cancel").addEventListener("click", () => { state.pendingMode = null; state.pendingSet = null; state.pendingOrder = null; $("difficulty-backdrop").hidden = true; });
+    $("order-cancel").addEventListener("click", () => { state.pendingSet = null; $("order-backdrop").hidden = true; });
     $("resume-button").addEventListener("click", resume);
     $("leave-button").addEventListener("click", () => {
       if (state.feedback && !state.checkpoint) { finishRun(); return; }
